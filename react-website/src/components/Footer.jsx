@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Icon from './Icon'
+import { FooterPlants } from './Plants'
 import './Footer.css'
 
 const socials = [
@@ -10,6 +11,7 @@ const socials = [
 
 const Footer = ({ showCta = true }) => (
   <footer className="footer">
+    {showCta && <FooterPlants />}
     <div className="container">
       {showCta && (
       <div className="footer-cta">
@@ -25,7 +27,15 @@ const Footer = ({ showCta = true }) => (
       )}
 
       <div className="footer-bottom">
-        <p className="footer-copy">© {new Date().getFullYear()} Zvi Marmor</p>
+        <p className="footer-copy">
+          © {new Date().getFullYear()} Zvi Marmor
+          <span className="footer-credit">
+            Pothos photo by Ddra5202,{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Epipremnum_Aureum_(Devil%27s_Ivy)_cutting.png" target="_blank" rel="noopener noreferrer">
+              CC BY-SA 4.0
+            </a>
+          </span>
+        </p>
         <div className="footer-links">
           {socials.map(({ href, icon, label }) => (
             <a

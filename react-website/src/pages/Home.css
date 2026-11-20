@@ -5,24 +5,23 @@
 /* ── Hero ── */
 .hero {
   position: relative;
-  padding-top: clamp(64px, 12vh, 140px);
-  padding-bottom: var(--space-3xl);
+  padding-top: clamp(64px, 11vh, 128px);
+  padding-bottom: 150px;
 }
 
+/* Full-bleed sunset band behind the hero (reaches up under the navbar) */
 .hero::before {
-  /* soft accent glow behind the headline */
   content: '';
   position: absolute;
-  z-index: -1;
-  top: -120px;
-  right: 0;
-  width: min(720px, 100%);
-  aspect-ratio: 1;
+  z-index: -2;
+  top: -68px;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   background:
-    radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent),
-    radial-gradient(closest-side at 30% 70%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent);
-  filter: blur(10px);
-  pointer-events: none;
+    radial-gradient(55% 90% at 78% 30%, var(--band-glow), transparent 70%),
+    linear-gradient(180deg, var(--band), var(--band-2));
 }
 
 .hero-eyebrow {
@@ -48,11 +47,11 @@
 }
 
 .hero-title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2.9rem, 7.4vw, 5.6rem);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
   line-height: 1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
   margin: var(--space-lg) 0 var(--space-xl);
   max-width: 17ch;
   text-wrap: balance;
@@ -60,17 +59,21 @@
 }
 
 .hero-title-soft {
-  color: var(--ink-3);
+  color: var(--band-accent);
 }
 
 .hero-title em {
-  font-style: italic;
+  font-style: normal;
   color: var(--ink);
+}
+
+.hero .eyebrow {
+  color: var(--ink-2);
 }
 
 .hero-lede {
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  color: var(--ink-2);
+  color: var(--ink);
   max-width: 600px;
   line-height: 1.65;
   transition-delay: 160ms;
@@ -90,7 +93,7 @@
   gap: 2px;
   margin-left: var(--space-sm);
   padding-left: var(--space-md);
-  border-left: 1px solid var(--line);
+  border-left: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
 .hero-socials a {
@@ -105,7 +108,7 @@
 
 .hero-socials a:hover {
   color: var(--ink);
-  background: var(--bg-soft);
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
 }
 
 /* ── Sections ── */
@@ -114,7 +117,14 @@
 }
 
 .section {
+  position: relative;
   padding-top: var(--space-3xl);
+}
+
+.section--overlap {
+  padding-top: 0;
+  margin-top: -84px;
+  z-index: 1;
 }
 
 .section-head {
@@ -126,9 +136,10 @@
 }
 
 .section-title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2.1rem, 4vw, 2.9rem);
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
   line-height: 1.05;
   margin-top: var(--space-sm);
 }
@@ -155,70 +166,80 @@
   transform: translateX(4px);
 }
 
-/* ── Focus grid ── */
+/* ── Focus grid: solid colour tiles ── */
 .focus-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  overflow: hidden;
+  gap: 12px;
 }
 
 .focus-card {
+  --fill: var(--fill-ai);
+  --on: var(--on-fill);
   position: relative;
   display: flex;
   flex-direction: column;
   padding: var(--space-lg);
-  color: var(--ink);
-  border-right: 1px solid var(--line);
-  min-height: 230px;
-  transition: background-color var(--duration-normal) ease, opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  min-height: 240px;
+  border-radius: var(--radius-lg);
+  background: var(--fill);
+  color: var(--on);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out),
+              opacity 0.8s var(--ease-out);
 }
 
-.focus-card:last-child {
-  border-right: 0;
-}
+.focus-card.cat-research { --fill: var(--fill-research); }
+.focus-card.cat-web      { --fill: var(--fill-web); }
+.focus-card.cat-tools    { --fill: var(--fill-tools); --on: var(--on-fill-tools); }
 
 .focus-card::after {
-  content: '';
+  /* big faint index number */
+  content: attr(data-index);
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 2px;
-  background: var(--cat);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s var(--ease-out);
+  right: -6px;
+  bottom: -28px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 128px;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: currentColor;
+  opacity: 0.12;
+  transition: transform 0.6s var(--ease-out);
 }
 
 .focus-card:hover {
-  color: var(--ink);
-  background: var(--surface-2);
+  color: var(--on);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
 }
 
 .focus-card:hover::after {
-  transform: scaleX(1);
+  transform: translateY(-8px) rotate(-4deg);
 }
 
 .focus-index {
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
-  color: var(--cat);
+  opacity: 0.8;
 }
 
 .focus-title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.75rem;
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: inherit;
   margin: var(--space-md) 0 var(--space-sm);
 }
 
 .focus-text {
-  font-size: var(--font-size-sm);
-  color: var(--ink-2);
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  opacity: 0.92;
+  position: relative;
 }
 
 .focus-count {
@@ -229,22 +250,12 @@
   gap: 4px;
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
-  color: var(--ink-3);
-}
-
-.focus-card:hover .focus-count {
-  color: var(--ink);
+  position: relative;
 }
 
 @media (max-width: 960px) {
   .focus-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .focus-card:nth-child(2) {
-    border-right: 0;
-  }
-  .focus-card:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--line);
   }
 }
 
@@ -253,12 +264,7 @@
     grid-template-columns: 1fr;
   }
   .focus-card {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
     min-height: 0;
-  }
-  .focus-card:last-child {
-    border-bottom: 0;
   }
   .hero-socials {
     margin-left: 0;

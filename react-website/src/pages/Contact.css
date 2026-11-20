@@ -94,9 +94,10 @@
 }
 
 .contact-form-title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: var(--font-size-2xl);
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-size: 1.5rem;
   margin-bottom: var(--space-xs);
 }
 

@@ -30,9 +30,19 @@
 }
 
 .filter-chip.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.filter-chip.is-active:not(:first-child) {
+  background: var(--fill);
+  border-color: var(--fill);
+  color: var(--on);
+}
+
+.filter-chip.is-active .filter-dot {
+  background: currentColor;
 }
 
 .filter-dot {

@@ -36,11 +36,11 @@
 }
 
 .article-title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.05;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.035em;
   margin-top: var(--space-md);
 }
 

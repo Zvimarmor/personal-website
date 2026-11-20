@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Layout from '../components/Layout'
 import Icon from '../components/Icon'
+import { HeaderPlants } from '../components/Plants'
 import './Contact.css'
 
 const EMAIL = 'zvimarmor@gmail.com'
@@ -38,6 +39,7 @@ const Contact = () => {
     <Layout footerCta={false}>
       <div className="container">
         <header className="page-header">
+          <HeaderPlants />
           <p className="eyebrow">Contact</p>
           <h1 className="page-title">Let&rsquo;s talk</h1>
           <p className="page-lede">

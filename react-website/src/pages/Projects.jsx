@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Layout from '../components/Layout'
+import { HeaderPlants } from '../components/Plants'
 import ProjectCard from '../components/ProjectCard'
 import ProjectModal from '../components/ProjectModal'
 import { projectsData, CATEGORIES, categoryKey } from '../data/projects'
@@ -30,6 +31,7 @@ const Projects = () => {
     <Layout>
       <div className="container">
         <header className="page-header">
+          <HeaderPlants />
           <p className="eyebrow">Portfolio · {projectsData.length} projects</p>
           <h1 className="page-title">Things I&rsquo;ve built</h1>
           <p className="page-lede">

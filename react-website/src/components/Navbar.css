@@ -47,25 +47,23 @@
   color: var(--ink);
 }
 
-.navbar-mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: var(--ink);
-  color: var(--bg);
-  font-family: var(--font-serif);
-  font-size: 20px;
-  line-height: 1;
-  padding-top: 2px;
-  transition: background-color var(--duration-fast) ease, transform var(--duration-normal) var(--ease-out);
+.navbar-logo {
+  flex-shrink: 0;
+  transition: transform var(--duration-normal) var(--ease-out);
 }
 
-.navbar-brand:hover .navbar-mark {
-  background: var(--accent);
-  color: var(--accent-ink);
+.navbar-logo .logo-leaf {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.navbar-brand:hover .navbar-logo {
   transform: rotate(-6deg);
+}
+
+.navbar-brand:hover .navbar-logo .logo-leaf {
+  transform: rotate(-14deg);
 }
 
 /* ── Links ── */
@@ -98,9 +96,8 @@
 }
 
 .nav-links a.active {
-  color: var(--ink);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--accent-ink);
+  background: var(--accent);
 }
 
 .external-icon {
@@ -174,6 +171,10 @@
 @media (max-width: 760px) {
   .hamburger {
     display: flex;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+    padding: 0 11px;
   }
 
   .nav {

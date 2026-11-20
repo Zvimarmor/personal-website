@@ -5,6 +5,7 @@ import Gallery from '../components/Gallery'
 import ProjectCard from '../components/ProjectCard'
 import ProjectModal from '../components/ProjectModal'
 import Icon from '../components/Icon'
+import { HeroPlants, EdgePlant } from '../components/Plants'
 import { projectsData, CATEGORIES, categoryKey } from '../data/projects'
 import './Home.css'
 
@@ -49,6 +50,7 @@ const Home = () => {
       <div ref={ref}>
         {/* ── Hero ── */}
         <section className="hero container">
+          <HeroPlants />
           <p className="eyebrow hero-eyebrow reveal">
             <span className="hero-pulse" aria-hidden="true" />
             AI · Computational Neuroscience · Philosophy
@@ -83,13 +85,14 @@ const Home = () => {
         </section>
 
         {/* ── Focus areas ── */}
-        <section className="container section">
+        <section className="container section section--overlap">
           <div className="focus-grid">
             {CATEGORIES.map((cat, i) => (
               <Link
                 key={cat}
                 to={`/projects?category=${encodeURIComponent(cat)}`}
                 className={`focus-card reveal cat-${categoryKey(cat)}`}
+                data-index={`0${i + 1}`}
                 style={{ transitionDelay: `${i * 70}ms` }}
               >
                 <span className="focus-index">0{i + 1}</span>
@@ -106,6 +109,7 @@ const Home = () => {
 
         {/* ── Featured ── */}
         <section className="container section">
+          <EdgePlant side="left" src="palm" className="edge-featured" />
           <div className="section-head reveal">
             <div>
               <p className="eyebrow">Selected work · {latest}</p>
@@ -126,6 +130,7 @@ const Home = () => {
 
         {/* ── Gallery ── */}
         <section className="container section">
+          <EdgePlant side="right" src="monsteraA" className="edge-gallery" />
           <div className="section-head reveal">
             <div>
               <p className="eyebrow">Away from the keyboard</p>

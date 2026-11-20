@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import ThemeToggle from './ThemeToggle'
 import Icon from './Icon'
+import Logo from './Logo'
 import './Navbar.css'
 
 const navItems = [
@@ -38,7 +39,7 @@ const Navbar = () => {
     <header className={`navbar${scrolled ? ' navbar--scrolled' : ''}${menuOpen ? ' navbar--menu-open' : ''}`}>
       <div className="navbar-inner container">
         <Link to="/" className="navbar-brand" aria-label="Zvi Marmor, home">
-          <span className="navbar-mark" aria-hidden="true">Z</span>
+          <Logo size={34} className="navbar-logo" />
           <span>Zvi Marmor</span>
         </Link>
 

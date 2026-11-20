@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
+import { HeaderPlants } from '../components/Plants'
 import Icon from '../components/Icon'
 import './Blog.css'
 
@@ -38,6 +39,7 @@ const Blog = () => (
   <Layout>
     <div className="container container--narrow">
       <header className="page-header">
+        <HeaderPlants />
         <p className="eyebrow">Writing · {blogPosts.length} posts</p>
         <h1 className="page-title">Notes &amp; essays</h1>
         <p className="page-lede">Philosophy, poetry and the occasional thought on time, in English and Hebrew.</p>

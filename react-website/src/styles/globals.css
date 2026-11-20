@@ -1,52 +1,78 @@
 /* =====================================================================
-   DESIGN SYSTEM: "Ink & Iris"
-   Warm paper + deep ink, one cool accent (iris) and one warm accent
-   (coral). Full light & dark themes.
+   DESIGN SYSTEM
+   Built from four colours:
+     Café Noir #4B3621 · Chile Rojo #AE431E · Olive #8A8635 · Sunset #EAC891
+   (Café Noir replaced Terracotta #D06224; to switch back, set --cafe-noir,
+    --accent-2, --cat-ai and --fill-ai to the terracotta values.)
+   Warm sunset-tinted paper, deep warm-brown ink, chile rojo accents,
+   café noir / olive / sunset as supporting colours. Full light & dark themes.
    Theme resolution: [data-theme] on <html> wins; otherwise the OS setting.
 ===================================================================== */
 
 :root {
+  /* Brand palette */
+  --cafe-noir:     #4B3621;
+  --chile-rojo:    #AE431E;
+  --olive:         #8A8635;
+  --sunset:        #EAC891;
+
   /* Surfaces */
-  --bg:            #F8F7F4;
-  --bg-soft:       #F1EFEA;
-  --surface:       #FFFFFF;
-  --surface-2:     #F6F5F1;
+  --bg:            #FBF5EC;
+  --bg-soft:       #F5EADA;
+  --surface:       #FFFCF7;
+  --surface-2:     #F8EEE0;
 
   /* Text */
-  --ink:           #14161C;
-  --ink-2:         #4B5060;
-  --ink-3:         #7C8191;
+  --ink:           #2B1A12;
+  --ink-2:         #5E4A3E;
+  --ink-3:         #8C7666;
 
   /* Lines */
-  --line:          #E5E2DA;
-  --line-strong:   #D3CFC4;
+  --line:          #EADCC8;
+  --line-strong:   #D9C5AA;
 
   /* Accents */
-  --accent:        #4F5BD5;
-  --accent-hover:  #3D48BD;
-  --accent-soft:   #ECEEFC;
+  --accent:        #AE431E;
+  --accent-hover:  #8E3415;
+  --accent-soft:   #F6DFC0;
   --accent-ink:    #FFFFFF;
-  --accent-2:      #D9644A;
-  --accent-2-soft: #FBEAE5;
+  --accent-2:      #4B3621;
+  --accent-2-soft: #EDE3D8;
 
-  /* Category tints (cards, chips, generated covers) */
-  --cat-ai:        #4F5BD5;
-  --cat-research:  #1F8A7A;
-  --cat-web:       #D9644A;
-  --cat-tools:     #C48A1F;
+  /* Category tints (dots, chips) */
+  --cat-ai:        #4B3621;
+  --cat-research:  #7A7629;
+  --cat-web:       #AE431E;
+  --cat-tools:     #C2903A;
+
+  /* Bold colour blocks */
+  --band:          #EAC891;
+  --band-2:        #F2DAB2;
+  --band-accent:   #AE431E;
+  --band-glow:     rgba(174, 67, 30, 0.22);
+  --fill-ai:       #4B3621;
+  --fill-research: #6F6B26;
+  --fill-web:      #AE431E;
+  --fill-tools:    #EAC891;
+  --on-fill:       #FFF6EA;
+  --on-fill-tools: #2B1A12;
+  --footer-bg:     #AE431E;
+  --footer-ink:    #FFF6EA;
+  --footer-ink-2:  rgba(255, 246, 234, 0.74);
+  --footer-line:   rgba(255, 246, 234, 0.22);
 
   /* Effects */
-  --nav-bg:        rgba(248, 247, 244, 0.78);
-  --shadow-sm:     0 1px 2px rgba(20, 22, 28, 0.05), 0 1px 1px rgba(20, 22, 28, 0.03);
-  --shadow-md:     0 6px 18px -6px rgba(20, 22, 28, 0.12), 0 2px 4px rgba(20, 22, 28, 0.04);
-  --shadow-lg:     0 24px 48px -16px rgba(20, 22, 28, 0.22), 0 4px 10px rgba(20, 22, 28, 0.05);
-  --backdrop:      rgba(20, 22, 28, 0.45);
+  --nav-bg:        rgba(251, 245, 236, 0.8);
+  --shadow-sm:     0 1px 2px rgba(43, 26, 18, 0.05), 0 1px 1px rgba(43, 26, 18, 0.03);
+  --shadow-md:     0 6px 18px -6px rgba(43, 26, 18, 0.14), 0 2px 4px rgba(43, 26, 18, 0.04);
+  --shadow-lg:     0 24px 48px -16px rgba(43, 26, 18, 0.24), 0 4px 10px rgba(43, 26, 18, 0.05);
+  --backdrop:      rgba(43, 26, 18, 0.45);
 
   color-scheme: light;
 
   /* Typography */
   --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif:   'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-display: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
   --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-hebrew:  'Frank Ruhl Libre', 'David Libre', Georgia, serif;
 
@@ -86,29 +112,44 @@
   --duration-slow:   600ms;
 }
 
-/* Dark theme: follows the OS unless the visitor picked light */
+/* Dark theme: follows the OS unless the visitor picked light.
+   The same values are repeated for the manual toggle below; keep both in sync. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg:            #0D0F14;
-    --bg-soft:       #12151C;
-    --surface:       #161A22;
-    --surface-2:     #1B2029;
-    --ink:           #ECEEF3;
-    --ink-2:         #A8AEBD;
-    --ink-3:         #747B8D;
-    --line:          #232836;
-    --line-strong:   #323949;
-    --accent:        #8E99FF;
-    --accent-hover:  #AAB3FF;
-    --accent-soft:   rgba(142, 153, 255, 0.12);
-    --accent-ink:    #0D0F14;
-    --accent-2:      #F0957F;
-    --accent-2-soft: rgba(240, 149, 127, 0.12);
-    --cat-ai:        #8E99FF;
-    --cat-research:  #4CC2AF;
-    --cat-web:       #F0957F;
-    --cat-tools:     #E6B755;
-    --nav-bg:        rgba(13, 15, 20, 0.72);
+    --bg:            #18110D;
+    --bg-soft:       #1E1611;
+    --surface:       #241B15;
+    --surface-2:     #2C211A;
+    --ink:           #F6EBDC;
+    --ink-2:         #D1BCA5;
+    --ink-3:         #9D8772;
+    --line:          #35281F;
+    --line-strong:   #4A392C;
+    --accent:        #D9B48C;
+    --accent-hover:  #E8CBA8;
+    --accent-soft:   rgba(234, 200, 145, 0.14);
+    --accent-ink:    #18110D;
+    --accent-2:      #EAC891;
+    --accent-2-soft: rgba(234, 200, 145, 0.12);
+    --cat-ai:        #C9A57F;
+    --cat-research:  #BDB75A;
+    --cat-web:       #E06A45;
+    --cat-tools:     #EAC891;
+    --band:          #3A2213;
+    --band-2:        #24170F;
+    --band-accent:   #E6BE8F;
+    --band-glow:     rgba(174, 67, 30, 0.35);
+    --fill-ai:       #4B3621;
+    --fill-research: #5E5B20;
+    --fill-web:      #8A3416;
+    --fill-tools:    #C9A866;
+    --on-fill:       #FFF6EA;
+    --on-fill-tools: #18110D;
+    --footer-bg:     #5C2410;
+    --footer-ink:    #FFF6EA;
+    --footer-ink-2:  rgba(255, 246, 234, 0.7);
+    --footer-line:   rgba(255, 246, 234, 0.16);
+    --nav-bg:        rgba(24, 17, 13, 0.74);
     --shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md:     0 8px 24px -8px rgba(0, 0, 0, 0.6);
     --shadow-lg:     0 30px 60px -20px rgba(0, 0, 0, 0.75);
@@ -118,26 +159,40 @@
 }
 
 :root[data-theme="dark"] {
-  --bg:            #0D0F14;
-  --bg-soft:       #12151C;
-  --surface:       #161A22;
-  --surface-2:     #1B2029;
-  --ink:           #ECEEF3;
-  --ink-2:         #A8AEBD;
-  --ink-3:         #747B8D;
-  --line:          #232836;
-  --line-strong:   #323949;
-  --accent:        #8E99FF;
-  --accent-hover:  #AAB3FF;
-  --accent-soft:   rgba(142, 153, 255, 0.12);
-  --accent-ink:    #0D0F14;
-  --accent-2:      #F0957F;
-  --accent-2-soft: rgba(240, 149, 127, 0.12);
-  --cat-ai:        #8E99FF;
-  --cat-research:  #4CC2AF;
-  --cat-web:       #F0957F;
-  --cat-tools:     #E6B755;
-  --nav-bg:        rgba(13, 15, 20, 0.72);
+  --bg:            #18110D;
+  --bg-soft:       #1E1611;
+  --surface:       #241B15;
+  --surface-2:     #2C211A;
+  --ink:           #F6EBDC;
+  --ink-2:         #D1BCA5;
+  --ink-3:         #9D8772;
+  --line:          #35281F;
+  --line-strong:   #4A392C;
+  --accent:        #D9B48C;
+  --accent-hover:  #E8CBA8;
+  --accent-soft:   rgba(234, 200, 145, 0.14);
+  --accent-ink:    #18110D;
+  --accent-2:      #EAC891;
+  --accent-2-soft: rgba(234, 200, 145, 0.12);
+  --cat-ai:        #C9A57F;
+  --cat-research:  #BDB75A;
+  --cat-web:       #E06A45;
+  --cat-tools:     #EAC891;
+  --band:          #3A2213;
+  --band-2:        #24170F;
+  --band-accent:   #E6BE8F;
+  --band-glow:     rgba(174, 67, 30, 0.35);
+  --fill-ai:       #4B3621;
+  --fill-research: #5E5B20;
+  --fill-web:      #8A3416;
+  --fill-tools:    #C9A866;
+  --on-fill:       #FFF6EA;
+  --on-fill-tools: #18110D;
+  --footer-bg:     #5C2410;
+  --footer-ink:    #FFF6EA;
+  --footer-ink-2:  rgba(255, 246, 234, 0.7);
+  --footer-line:   rgba(255, 246, 234, 0.16);
+  --nav-bg:        rgba(24, 17, 13, 0.74);
   --shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md:     0 8px 24px -8px rgba(0, 0, 0, 0.6);
   --shadow-lg:     0 30px 60px -20px rgba(0, 0, 0, 0.75);
@@ -256,14 +311,35 @@ code {
 }
 
 .page-header {
-  padding: var(--space-3xl) 0 var(--space-2xl);
+  position: relative;
+  padding: var(--space-3xl) 0 var(--space-3xl);
+  margin-bottom: var(--space-2xl);
+}
+
+/* Full-bleed colour band behind page headers (reaches up under the navbar) */
+.page-header::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  top: -68px;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(60% 120% at 85% 0%, var(--band-glow), transparent 70%),
+    linear-gradient(180deg, var(--band), var(--band-2));
+}
+
+.page-header .eyebrow {
+  color: var(--band-accent);
 }
 
 .page-title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2.75rem, 7vw, 4.5rem);
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 5.5vw, 3.75rem);
+  letter-spacing: -0.035em;
   line-height: 1;
   margin: var(--space-md) 0;
 }
@@ -301,13 +377,14 @@ code {
 }
 
 .btn--primary {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 .btn--primary:hover {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .btn--ghost {

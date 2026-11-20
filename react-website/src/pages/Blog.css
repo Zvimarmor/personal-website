@@ -42,8 +42,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
-  font-family: var(--font-serif);
-  font-size: 1.7rem;
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-size: 1.35rem;
   line-height: 1.15;
 }
 
@@ -81,6 +83,6 @@
     grid-column: 1 / -1;
   }
   .post-title {
-    font-size: 1.45rem;
+    font-size: 1.2rem;
   }
 }

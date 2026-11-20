@@ -2,9 +2,19 @@
    FOOTER
 ===================================== */
 .footer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   margin-top: var(--space-4xl);
-  border-top: 1px solid var(--line);
-  background: var(--bg-soft);
+  background:
+    radial-gradient(50% 120% at 90% 100%, color-mix(in srgb, var(--cafe-noir) 55%, transparent), transparent 70%),
+    var(--footer-bg);
+  color: var(--footer-ink);
+}
+
+.footer > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .footer-cta {
@@ -17,34 +27,70 @@
 }
 
 .footer-title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
   line-height: 1.05;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.035em;
+}
+
+.footer-title {
+  color: var(--footer-ink);
 }
 
 .footer-title em {
-  color: var(--ink-3);
+  font-style: normal;
+  color: var(--sunset);
+}
+
+.footer .btn--primary {
+  background: var(--footer-ink);
+  color: var(--footer-bg);
+  box-shadow: none;
+}
+
+.footer .btn--primary:hover {
+  background: var(--sunset);
+  color: #2B1A12;
 }
 
 .footer-bottom {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: var(--space-xl);
   padding: var(--space-lg) 0 var(--space-xl);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--footer-line);
 }
 
 .footer-copy {
-  color: var(--ink-3);
+  color: var(--footer-ink-2);
   font-size: var(--font-size-sm);
+}
+
+.footer-copy a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--footer-line);
+  text-underline-offset: 3px;
+}
+
+.footer-copy a:hover {
+  color: var(--footer-ink);
+}
+
+.footer-credit {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--font-size-xs);
+  opacity: 0.8;
 }
 
 .footer-links {
   display: flex;
   gap: var(--space-xs);
+  margin-left: -10px;
 }
 
 .footer-links a {
@@ -53,13 +99,13 @@
   width: 38px;
   height: 38px;
   border-radius: var(--radius-full);
-  color: var(--ink-2);
+  color: var(--footer-ink-2);
   transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
 }
 
 .footer-links a:hover {
-  color: var(--ink);
-  background: var(--surface);
+  color: var(--footer-ink);
+  background: rgba(255, 246, 234, 0.12);
 }
 
 @media (max-width: 640px) {
