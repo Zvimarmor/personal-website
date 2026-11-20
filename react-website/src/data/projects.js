@@ -1,462 +1,554 @@
+// Project data.
+//  - summary:  one or two sentences shown on the card
+//  - details:  HTML shown in the project's detail view
+//  - category: one of CATEGORIES (used by the filter on /projects)
+//  - featured: shown on the home page
+//  - links:    { type: 'github' | 'live' | 'linkedin' | 'telegram', href, label }
+
+export const CATEGORIES = ['AI & ML', 'Research', 'Web Apps', 'Tools & Games']
+
+// Short CSS-friendly key per category (drives the category colour).
+export const categoryKey = (category) =>
+  ({ 'AI & ML': 'ai', Research: 'research', 'Web Apps': 'web', 'Tools & Games': 'tools' })[category] || 'ai'
+
 export const projectsData = [
-  // =============================================
-  //  NEW PROJECTS (from GitHub README analysis)
-  // =============================================
+  // ───────────────────────────── 2026 ─────────────────────────────
   {
-    title: "Astra – AI Personal WhatsApp Secretary",
-    description: `
-      <strong>Astra</strong> is an autonomous AI assistant that lives inside WhatsApp, acting as a personal secretary
-      for managing calendars, tasks, habits, expenses, and knowledge — all through natural conversation.<br><br>
-
-      <strong>Architecture:</strong><br>
-      – The latest version (<strong>Astra-local</strong>) runs entirely on local hardware (Mac Mini M4) via
-      <a href="https://github.com/openclaw/openclaw" target="_blank">OpenClaw</a> and
-      <a href="https://ollama.com/" target="_blank">Ollama</a>, keeping all data private.<br>
-      – Earlier cloud version powered by <strong>Gemini 1.5 Flash</strong> with
-      <a href="https://github.com/adiwajshing/Baileys" target="_blank">Baileys</a> as the WhatsApp gateway.<br><br>
-
-      <strong>Key Features:</strong><br>
-      – Google Calendar integration (create & list events via service account).<br>
-      – Task management synced with Google Tasks.<br>
-      – Habit tracking stored in a local SQLite database.<br>
-      – Persistent conversational memory for context-aware responses.<br>
-      – Markdown-based RAG knowledge system for personal notes and documents.<br>
-      – Privacy-first: locked to "Message Yourself" chat; secrets never committed.<br><br>
-
-      <strong>Tech Stack:</strong> TypeScript, Ollama, OpenClaw, Baileys, Better-SQLite3, Google Calendar API
-    `,
+    slug: 'astra',
+    title: 'Astra',
+    subtitle: 'AI personal secretary that lives in WhatsApp',
+    year: 2026,
+    category: 'AI & ML',
+    featured: true,
+    summary:
+      'An autonomous assistant that manages calendar, tasks, habits and expenses through natural WhatsApp conversation. The latest version runs fully on local hardware with a local LLM.',
+    tags: ['TypeScript', 'Ollama', 'OpenClaw', 'Baileys', 'SQLite', 'RAG'],
     image: '/images/projects/Astra_chat.png',
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/Astra-local',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'Astra-local (Latest)'
-      },
-      {
-        href: 'https://github.com/Zvimarmor/WhatsApp_Bot',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'Astra Cloud Version'
-      }
-    ]
+    details: `
+      <p><strong>Astra</strong> is an autonomous AI assistant that lives inside WhatsApp, acting as a personal secretary
+      for managing calendars, tasks, habits, expenses, and knowledge, all through natural conversation.</p>
+
+      <h4>Architecture</h4>
+      <ul>
+        <li>The latest version (<strong>Astra-local</strong>) runs entirely on local hardware (Mac Mini M4) via
+        <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">OpenClaw</a> and
+        <a href="https://ollama.com/" target="_blank" rel="noopener">Ollama</a>, keeping all data private.</li>
+        <li>The earlier cloud version was powered by <strong>Gemini 1.5 Flash</strong> with
+        <a href="https://github.com/adiwajshing/Baileys" target="_blank" rel="noopener">Baileys</a> as the WhatsApp gateway.</li>
+      </ul>
+
+      <h4>Key features</h4>
+      <ul>
+        <li>Google Calendar integration (create &amp; list events via service account).</li>
+        <li>Task management synced with Google Tasks.</li>
+        <li>Habit tracking stored in a local SQLite database.</li>
+        <li>Persistent conversational memory for context-aware responses.</li>
+        <li>Markdown-based RAG knowledge system for personal notes and documents.</li>
+        <li>Privacy-first: locked to the "Message Yourself" chat; secrets never committed.</li>
+      </ul>
+    `,
+    links: [
+      { type: 'github', href: 'https://github.com/Zvimarmor/Astra-local', label: 'Astra-local (latest)' },
+      { type: 'github', href: 'https://github.com/Zvimarmor/WhatsApp_Bot', label: 'Cloud version' },
+    ],
   },
   {
-    title: "LectureSync – Synchronized Dual-Media Player",
-    description: `
-      A premium, distraction-free web player that synchronizes separate video and audio tracks in perfect unison —
-      built for students who receive lectures as two separate files (screen capture + lecturer audio).<br><br>
+    slug: 'playground',
+    title: 'Playground',
+    subtitle: 'Event ticketing, door control & "find my photos"',
+    year: 2026,
+    category: 'Web Apps',
+    featured: true,
+    summary:
+      'A production ticketing system for real events: ticket sales, a door-staff check-in screen, an admin dashboard, and in-browser face recognition that lets guests find every photo they appear in.',
+    tags: ['React', 'Vite', 'Tailwind v4', 'Supabase', 'pgvector', 'ONNX Runtime'],
+    details: `
+      <p>A Hebrew, RTL single-page app that runs ticketing and entry for <strong>Playground</strong> events, used live
+      at real parties with hundreds of guests.</p>
 
-      <strong>Key Features:</strong><br>
-      – <strong>Zero-dependency, local-first</strong>: compiled into a single self-contained HTML file. No server, no
-      data tracking.<br>
-      – Unified play/pause, scrubbable progress slider, and speed controls (1×–2×) operating both tracks in
-      lockstep.<br>
-      – Dual-video presentation mode with side-by-side view and audio source toggle.<br>
-      – Strict sync engine using <code>requestAnimationFrame</code> for sub-frame temporal alignment plus a buffer
-      blocker for seamless resume.<br>
-      – Full keyboard shortcuts (Space, arrows, M, F, P) and bilingual interface (English & Hebrew with RTL).<br>
-      – Sleek dark theme with glassmorphic aesthetic and micro-animations.<br><br>
+      <h4>Screens</h4>
+      <ul>
+        <li><strong>Public</strong>: ticket selection, attendee details, and hand-off to payment.</li>
+        <li><strong>Door</strong> (staff code): paid-only guest list with search and one-tap check-in.</li>
+        <li><strong>Admin</strong> (admin code): live metrics, payment approval/cancellation, off-quota helper tickets, CSV export.</li>
+        <li><strong>Find my photos</strong>: a guest takes 2–3 selfies and gets back every album photo they appear in.</li>
+      </ul>
 
-      <strong>Tech Stack:</strong> Vanilla HTML/CSS/JS (single-file build), Web Audio API, <code>requestAnimationFrame</code> sync
+      <h4>Face search, entirely in the browser</h4>
+      <ul>
+        <li>Runs two InsightFace models through <code>onnxruntime-web</code>: SCRFD for detection + 5 landmarks, and
+        ArcFace for 512-d embeddings.</li>
+        <li>Faces are aligned to 112×112 crops and L2-normalised; the guest's selfies are averaged into one vector.</li>
+        <li>Matching is cosine similarity in Postgres with <strong>pgvector</strong>, with a server-side clamp on the
+        threshold so nobody can request the whole album.</li>
+        <li>Privacy by design: selfies never leave the phone, and the album's face vectors are not readable with the public key.</li>
+      </ul>
+
+      <h4>Security</h4>
+      <p>All writes go through Supabase RPC functions with Row Level Security; the anonymous key has no direct table access.</p>
     `,
+    links: [
+      { type: 'live', href: 'https://playground.zvimarmor.com', label: 'Live site' },
+      { type: 'github', href: 'https://github.com/Zvimarmor/Playground_app', label: 'GitHub' },
+    ],
+  },
+  {
+    slug: 'three-factor-learning',
+    title: 'Three-Factor Learning vs. Backprop',
+    subtitle: 'Biologically plausible learning at scale',
+    year: 2026,
+    category: 'Research',
+    featured: true,
+    summary:
+      'Training MLPs, CNNs and ResNets on MNIST and CIFAR-10 without backpropagation, using node perturbation, eligibility traces and a global reward signal, plus three ways to cut the estimator\'s variance.',
+    tags: ['PyTorch', 'Computational Neuroscience', 'SLURM', 'wandb'],
+    details: `
+      <p>A research codebase comparing a <strong>three-factor learning rule</strong> (node perturbation + eligibility
+      traces + global reward) with standard backpropagation on MLP, CNN and ResNet architectures for MNIST and CIFAR-10.</p>
+
+      <h4>The rule</h4>
+      <p>Each perturbed layer injects noise <code>ξ ~ N(0, σ²)</code> into its pre-activations and stores the trace
+      <code>E = ξxᵀ</code>. The reward is the loss difference between the noisy and clean pass, and the update is
+      <code>ΔW = −(lr/σ²) · mean(R·E)</code>. To first order this is an unbiased estimate of <code>∂L/∂W</code>,
+      yet <code>.backward()</code> is never called.</p>
+
+      <h4>Shrinking the variance</h4>
+      <p>The estimator's variance grows with the number of units perturbed at once (~266 for the MLP, ~0.5M for
+      ResNet-18). Three composable modes attack this:</p>
+      <ul>
+        <li><strong>Layerwise</strong>: perturb one layer / residual block per step.</li>
+        <li><strong>Top-K</strong>: perturb only the most active units in each hidden layer.</li>
+        <li><strong>Blockwise reward</strong>: each stage is scored by its own local auxiliary loss.</li>
+      </ul>
+
+      <h4>Engineering</h4>
+      <ul>
+        <li>21 tests verify every mode against autograd.</li>
+        <li>Runs on the ELSC SLURM cluster with checkpointing, auto-resume and pre-emption handling.</li>
+      </ul>
+    `,
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/cellular-learning-nn', label: 'GitHub' }],
+  },
+  {
+    slug: 'j-lens',
+    title: 'J-Lens',
+    subtitle: 'Decoding behaviour from rat auditory cortex',
+    year: 2026,
+    category: 'Research',
+    summary:
+      'Decodes running speed from 10 auditory-cortex neurons (r ≈ 0.54), then rigorously tests whether the decoder\'s Jacobian adds information. It doesn\'t, and the negative result is the finding.',
+    tags: ['Python', 'PyTorch', 'Neural Decoding', 'Statistics'],
+    details: `
+      <p>Fit a decoder from population firing rates to behaviour, then differentiate it at each timestep to get the
+      <strong>kinematic Jacobian</strong> <code>J(t) = ∂Y/∂X</code>: how much each behavioural variable moves per Hz
+      of each unit, evaluated at the population state actually observed.</p>
+
+      <h4>Findings</h4>
+      <ul>
+        <li><strong>Auditory cortex carries movement information.</strong> Held-out Pearson r = 0.51 (linear) and
+        0.54 (MLP) for speed, p &lt; 0.001 against a circular-shift null, from ten units in a sensory area with no motor role.</li>
+        <li><strong>The code is essentially linear.</strong> Linear and nonlinear decoders land within 0.03 of each other.</li>
+        <li><strong>The Jacobian is not state-dependent.</strong> Across four training regimes, Jacobian variation is never
+        significant against a properly matched null. Over-training inflates it, but inflates the null even more.</li>
+      </ul>
+      <p>Conclusion: on these recordings, differentiating the decoder adds nothing over a linear readout. The
+      repository reports both halves, because the second is the result.</p>
+
+      <h4>Methods</h4>
+      <p>Purged blocked cross-validation, circular-shift nulls refitted per permutation, 14 passing tests.</p>
+    `,
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/j-lens-neuro', label: 'GitHub' }],
+  },
+  {
+    slug: 'medical-privacy-research',
+    title: 'Adolescent Medical Privacy Research Platform',
+    subtitle: 'LLM-assisted qualitative research pipeline',
+    year: 2026,
+    category: 'AI & ML',
+    summary:
+      'An automated pipeline that finds, filters and tags public Hebrew forum discussions where teens talk about medical privacy and parental monitoring, built for an academic study.',
+    tags: ['Python', 'FastAPI', 'Gemini', 'SQLite', 'Hebrew NLP'],
+    details: `
+      <p>An academic research platform investigating how Israeli youth discuss medical privacy, confidentiality and
+      parental monitoring in public online forums, focused on <strong>Type 1 Diabetes</strong> and
+      <strong>mental-health care</strong>.</p>
+
+      <h4>Pipeline</h4>
+      <ul>
+        <li><strong>Search</strong>: a theme vocabulary is expanded into targeted <code>site:</code> queries.</li>
+        <li><strong>Fetch</strong>: browser-impersonating requests with dedicated forum parsers.</li>
+        <li><strong>Two-stage screening</strong>: a Hebrew-aware regex co-occurrence gate (handling prefixes and clitics),
+        then Gemini returns structured JSON verifying genuine privacy tension and tagging key quotes.</li>
+        <li><strong>Export</strong>: deduplicated SQLite store and CSV datasets for qualitative analysis.</li>
+      </ul>
+
+      <h4>Engineering</h4>
+      <ul>
+        <li>FastAPI server with a background worker and a single-page research console.</li>
+        <li>46 offline tests plus live LLM checks.</li>
+        <li>Explicit data-handling policy: the corpus is identifiable, gitignored, and stays on an encrypted volume.</li>
+      </ul>
+    `,
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/amitai-research-scraper', label: 'GitHub' }],
+  },
+  {
+    slug: 'lecturesync',
+    title: 'LectureSync',
+    subtitle: 'Synchronized dual-media lecture player',
+    year: 2026,
+    category: 'Web Apps',
+    summary:
+      'A distraction-free player that keeps separate lecture video and audio tracks in perfect sync. It ships as a single self-contained HTML file, with no server and no tracking.',
+    tags: ['JavaScript', 'Web Audio', 'requestAnimationFrame'],
     image: '/images/projects/lectures_sync.png',
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/LectureSync',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      }
-    ]
+    details: `
+      <p>Built for students who receive lectures as two separate files (screen capture + lecturer audio).</p>
+      <h4>Key features</h4>
+      <ul>
+        <li><strong>Zero-dependency, local-first</strong>: compiled into a single self-contained HTML file.</li>
+        <li>Unified play/pause, scrubbing and speed control (1×–2×) operating both tracks in lockstep.</li>
+        <li>Dual-video presentation mode with side-by-side view and audio-source toggle.</li>
+        <li>Strict sync engine using <code>requestAnimationFrame</code> for sub-frame alignment, plus a buffer blocker for seamless resume.</li>
+        <li>Full keyboard shortcuts and a bilingual interface (English &amp; Hebrew with RTL).</li>
+      </ul>
+    `,
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/LectureSync', label: 'GitHub' }],
   },
   {
-    title: "WISE-Llama – Scaling Model Editing to Llama 3.1",
-    description: `
-      A research project scaling and validating the <strong>WISE (Writing Into Subspaces)</strong> model editing
-      framework on <strong>Llama-3.1-8B-Instruct</strong>, conducted as part of the Sompolinski Lab.<br><br>
-
-      <strong>Project Overview:</strong><br>
-      – Transitioned the WISE algorithm from GPT-J to Llama-3.1-Instruct with fp16 memory optimizations and Chat
-      Template integration.<br>
-      – Evaluated sequential editing performance using TIES merge and Gradient Masking techniques.<br>
-      – Developed validation scripts with batch SBERT semantic similarity scoring and custom stop criteria for
-      Llama-specific end-of-turn tokens.<br><br>
-
-      <strong>Key Optimizations:</strong><br>
-      – Learning rate tuning (edit_lr → 0.1) to prevent generation degradation.<br>
-      – Forced Chat Template usage to ensure grounded, context-following edits.<br>
-      – SLURM cluster execution on high-VRAM GPUs (RTX Pro / A100) with configurable smoke and full-scale runs.<br><br>
-
-      <strong>Tech Stack:</strong> Python, PyTorch, EasyEdit, Sentence-BERT, SLURM, Hugging Face Transformers
-    `,
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/WISE_project',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      }
-    ]
-  },
-  {
-    title: "LecturesToSummaries – AI-Powered Lecture Summarizer",
-    description: `
-      A multimodal tool that transforms lecture recordings and slides into study-ready summaries by combining
-      <strong>Whisper</strong> transcription with <strong>Gemini</strong> LLM summarization.<br><br>
-
-      <strong>Key Features:</strong><br>
-      – Accepts audio files (<code>.mp3</code>, <code>.wav</code>), slides (<code>.pdf</code>, <code>.pptx</code>),
-      or both as input.<br>
-      – Automatic silence detection and trimming to optimize processing time.<br>
-      – High-accuracy Speech-to-Text via Whisper with <strong>English and Hebrew</strong> support.<br>
-      – Three summary styles: <strong>Normal</strong> (balanced review), <strong>Informative</strong> (textbook-style
-      deep dive with auto-segmentation), and <strong>Brief</strong> (cheat-sheet).<br>
-      – Context-aware summaries grounded in actual slide content for accuracy.<br><br>
-
-      <strong>Tech Stack:</strong> Python, OpenAI Whisper, Google Gemini API, pydub, FFmpeg
-    `,
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/LecturesToSummeries',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      }
-    ]
-  },
-  {
-    title: "Azimut Kosher Kravi – IDF Fitness Training App",
-    description: `
-      A comprehensive fitness and tactical training application designed for IDF soldiers, combining modern fitness
-      tracking, AI-powered coaching, GPS-enabled workouts, and cultural heritage education.<br><br>
-
-      <strong>Core Features:</strong><br>
-      – Personalized workout plans with automated shift scheduling across warmup, cardio, strength, and tactical
-      exercises.<br>
-      – AI chat assistant powered by OpenAI for real-time coaching and training guidance.<br>
-      – GPS-tracked running workouts using Browser Geolocation API.<br>
-      – Heritage education module with cultural stories for soldiers.<br>
-      – Full onboarding flow with fitness assessment and progressive training.<br><br>
-
-      <strong>Tech Stack:</strong> React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Firebase (Auth + Firestore
-      + Storage), OpenAI API, Netlify Functions
-    `,
-    image: '/images/projects/Azimut-kosher.png',
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/azimut-kosher-kravi',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      }
-    ]
-  },
-  {
-    title: "Guard Duty System – Automated Shift Scheduler",
-    description: `
-      A full-stack guard duty scheduling and management system that automates shift assignments and ensures fair
-      distribution of hours among guards.<br><br>
-
-      <strong>Key Features:</strong><br>
-      – Intelligent scheduling algorithm with equitable hour distribution across all guards.<br>
-      – Morning readiness management with specialized shift handling (05:30–11:00).<br>
-      – Activity session support to pause normal scheduling for drills and training events.<br>
-      – Real-time dashboard with current/upcoming shifts, plus filtering by date, post, and guard.<br>
-      – Guard management with mid-period add/remove and automatic schedule rebalancing.<br>
-      – Responsive design with full dark mode support.<br><br>
-
-      <strong>Tech Stack:</strong> Next.js 15, React 19, TypeScript, Tailwind CSS 4, Prisma 6, PostgreSQL (Supabase),
-      Netlify
-    `,
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/RoadGuardProgram',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      }
-    ]
-  },
-  {
-    title: "Combat Equipment Check – Military Gear Verification",
-    description: `
-      A web application for tracking and verifying combat equipment assignments in military units. Soldiers verify
-      their assigned gear through a mobile-friendly interface, and commanders monitor status via an admin
-      dashboard.<br><br>
-
-      <strong>Key Features:</strong><br>
-      – <strong>Soldier view</strong>: team → soldier → checklist verification flow with partial submission
-      support.<br>
-      – <strong>Admin dashboard</strong> with 4 tabs: tri-state status tracking (Full / Partial / None),
-      equipment inventory grid with drill-down, soldier onboarding, and full CRUD management.<br>
-      – Admin-protected routes with cookie-based auth, Hebrew RTL interface, mobile-optimized.<br>
-      – Live deployment at <a href="https://checkingTzelem.zvimarmor.com" target="_blank">checkingTzelem.zvimarmor.com</a>.<br><br>
-
-      <strong>Tech Stack:</strong> Next.js 16 (App Router, Turbopack), TypeScript, Prisma 7, PostgreSQL (Supabase),
-      Netlify, Vanilla CSS (dark tactical theme, RTL)
-    `,
+    slug: 'combat-equipment-check',
+    title: 'Combat Equipment Check',
+    subtitle: 'Military gear verification system',
+    year: 2026,
+    category: 'Web Apps',
+    summary:
+      'Soldiers verify their assigned gear from their phones; commanders track Full / Partial / None status, inventory and onboarding from an admin dashboard.',
+    tags: ['Next.js 16', 'TypeScript', 'Prisma', 'PostgreSQL'],
     image: '/images/projects/cobat_equipment.png',
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/CombatEquipmentCheckWebsite',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      },
-      {
-        href: 'https://checkingTzelem.zvimarmor.com',
-        icon: 'https://cdn-icons-png.flaticon.com/512/1006/1006771.png',
-        text: 'Live Site'
-      }
-    ]
+    details: `
+      <h4>Key features</h4>
+      <ul>
+        <li><strong>Soldier view</strong>: team → soldier → checklist verification flow with partial submission support.</li>
+        <li><strong>Admin dashboard</strong> with tri-state status tracking, an equipment inventory grid with drill-down,
+        soldier onboarding, and full CRUD management.</li>
+        <li>Admin-protected routes with cookie-based auth, Hebrew RTL interface, mobile-optimized.</li>
+      </ul>
+      <p><strong>Stack:</strong> Next.js 16 (App Router, Turbopack), TypeScript, Prisma 7, PostgreSQL (Supabase), Netlify.</p>
+    `,
+    links: [
+      { type: 'live', href: 'https://checkingtzelem.zvimarmor.com', label: 'Live site' },
+      { type: 'github', href: 'https://github.com/Zvimarmor/CombatEquipmentCheckWebsite', label: 'GitHub' },
+    ],
+  },
+  {
+    slug: 'wise-llama',
+    title: 'WISE-Llama',
+    subtitle: 'Scaling model editing to Llama 3.1',
+    year: 2026,
+    category: 'Research',
+    summary:
+      'Ported the WISE knowledge-editing framework from GPT-J to Llama-3.1-8B-Instruct and evaluated sequential edits on a GPU cluster, as part of the Sompolinsky Lab.',
+    tags: ['PyTorch', 'EasyEdit', 'Hugging Face', 'SLURM'],
+    details: `
+      <p>A research project scaling and validating the <strong>WISE (Writing Into Subspaces)</strong> model-editing
+      framework on <strong>Llama-3.1-8B-Instruct</strong>, conducted in the Sompolinsky Lab.</p>
+      <ul>
+        <li>Transitioned WISE from GPT-J to Llama-3.1-Instruct with fp16 memory optimizations and chat-template integration.</li>
+        <li>Evaluated sequential editing with TIES merge and gradient masking.</li>
+        <li>Validation scripts with batched SBERT semantic-similarity scoring and Llama-specific stop criteria.</li>
+        <li>Learning-rate tuning to prevent generation degradation; SLURM runs on RTX Pro / A100 GPUs.</li>
+      </ul>
+    `,
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/WISE_project', label: 'GitHub' }],
+  },
+  {
+    slug: 'lectures-to-summaries',
+    title: 'LecturesToSummaries',
+    subtitle: 'AI-powered lecture summarizer',
+    year: 2026,
+    category: 'AI & ML',
+    summary:
+      'Turns lecture recordings and slides into study-ready summaries by combining Whisper transcription (English & Hebrew) with Gemini, in three summary styles.',
+    tags: ['Python', 'Whisper', 'Gemini', 'FFmpeg'],
+    details: `
+      <ul>
+        <li>Accepts audio (<code>.mp3</code>, <code>.wav</code>), slides (<code>.pdf</code>, <code>.pptx</code>), or both.</li>
+        <li>Automatic silence detection and trimming to cut processing time.</li>
+        <li>Speech-to-text via Whisper with <strong>English and Hebrew</strong> support.</li>
+        <li>Three summary styles: <strong>Normal</strong>, <strong>Informative</strong> (textbook-style with
+        auto-segmentation) and <strong>Brief</strong> (cheat-sheet).</li>
+        <li>Summaries are grounded in the actual slide content.</li>
+      </ul>
+    `,
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/LecturesToSummeries', label: 'GitHub' }],
   },
 
-  // =============================================
-  //  EXISTING PROJECTS (preserved from original)
-  // =============================================
+  // ───────────────────────────── 2025 ─────────────────────────────
   {
-    title: "Spotify Track Popularity Predictor",
-    description: `
-      This project predicts <strong>Spotify track popularity levels</strong> using machine learning, formulated as a
-      10-class classification task instead of a regression problem.<br><br>
-
-      <strong>Key Features:</strong><br>
-      – Transforms Spotify popularity score (0–100) into 10 discrete popularity buckets (0–9).<br>
-      – Designed to emphasize general popularity trends rather than precise scores.<br><br>
-
-      <strong>Neural Network Architecture:</strong><br>
-      – 3 dense layers: [256, 128, 64] with ReLU activations.<br>
-      – Dropout (0.3) regularization, softmax output, categorical crossentropy loss.<br>
-      – Early stopping and class weighting for improved generalization.<br><br>
-
-      <strong>Baseline Comparisons:</strong><br>
-      – Compared to KNN, Decision Tree, and naive baselines (most frequent & random).<br>
-      – Neural model achieved <strong>Top-1 Accuracy: 0.50</strong> and <strong>Top-3 Accuracy: 0.87</strong>.<br><br>
-
-      <strong>GUI App:</strong><br>
-      – Upload an MP3 file, select a genre, and predict the popularity range.<br>
-      – Built with <code>tkinter</code>, <code>librosa</code>, and the trained neural model.<br><br>
-
-      The project was built by <strong>Zvi Marmor</strong>, <strong>Shaked Hartal</strong> and <strong>Shai
-        Abu</strong> during the course <strong>A Needle in a Data Haystack</strong> in The Hebrew University.<br>
+    slug: 'azimut',
+    title: 'Azimut Kosher Kravi',
+    subtitle: 'IDF fitness & tactical training app',
+    year: 2025,
+    category: 'Web Apps',
+    summary:
+      'Personalized workout plans, an AI coach, GPS-tracked runs and a heritage-education module for soldiers preparing for combat service.',
+    tags: ['React', 'TypeScript', 'Firebase', 'OpenAI', 'Framer Motion'],
+    image: '/images/projects/Azimut-kosher.png',
+    details: `
+      <ul>
+        <li>Personalized workout plans across warm-up, cardio, strength and tactical exercises.</li>
+        <li>AI chat assistant powered by OpenAI for real-time coaching.</li>
+        <li>GPS-tracked running workouts using the browser Geolocation API.</li>
+        <li>Heritage education module with stories for soldiers.</li>
+        <li>Full onboarding flow with fitness assessment and progressive training.</li>
+      </ul>
+      <p><strong>Stack:</strong> React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Firebase (Auth, Firestore,
+      Storage), OpenAI API, Netlify Functions.</p>
     `,
+    links: [
+      { type: 'live', href: 'https://azimut.zvimarmor.com', label: 'Live site' },
+      { type: 'github', href: 'https://github.com/Zvimarmor/azimut-kosher-kravi', label: 'GitHub' },
+    ],
+  },
+  {
+    slug: 'guard-duty',
+    title: 'Guard Duty System',
+    subtitle: 'Automated shift scheduler',
+    year: 2025,
+    category: 'Web Apps',
+    summary:
+      'Full-stack scheduler that assigns guard shifts fairly, handles morning readiness and drills, and rebalances automatically when people join or leave.',
+    tags: ['Next.js 15', 'TypeScript', 'Prisma', 'PostgreSQL'],
+    details: `
+      <ul>
+        <li>Scheduling algorithm with equitable hour distribution across all guards.</li>
+        <li>Morning readiness management with specialized shift handling.</li>
+        <li>Activity sessions that pause normal scheduling for drills and training.</li>
+        <li>Real-time dashboard with current/upcoming shifts and filtering by date, post and guard.</li>
+        <li>Add/remove guards mid-period with automatic rebalancing; full dark mode.</li>
+      </ul>
+    `,
+    links: [
+      { type: 'live', href: 'https://guardinglist.zvimarmor.com', label: 'Live site' },
+      { type: 'github', href: 'https://github.com/Zvimarmor/RoadGuardProgram', label: 'GitHub' },
+    ],
+  },
+  {
+    slug: 'nes-classifier',
+    title: 'NES Classifier',
+    subtitle: 'GNN-based protein signal detection',
+    year: 2025,
+    category: 'Research',
+    summary:
+      'A graph neural network that detects Nuclear Export Signals directly from 3D protein structures. Built at a Hebrew University hackathon, where I coordinated the four-person team.',
+    tags: ['PyTorch Geometric', 'EGNN', 'BioPython'],
+    image: '/images/projects/roc_curve.png',
+    details: `
+      <p>Completed during a protein-bioinformatics hackathon at The Hebrew University. I served as team coordinator
+      across data processing, model training and evaluation.</p>
+      <ul>
+        <li>GNN-based classification of NES signals using 3D spatial data from <code>.pdb</code> files.</li>
+        <li>Automatic graph construction from residues with spatial filtering.</li>
+        <li>Node features include amino-acid encoding and NES region marking.</li>
+        <li>Multiple models supported (EGNN by default), with a full training and inference pipeline.</li>
+      </ul>
+    `,
+    gallery: [
+      { src: '/images/projects/roc_curve.png', alt: 'ROC curve for the NES classifier' },
+      { src: '/images/projects/boxplot.png', alt: 'Confidence-score distribution for NES-positive vs. negative proteins' },
+    ],
+    caption: 'Left: ROC curve. Right: confidence-score distributions for NES-positive vs. NES-negative proteins.',
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/ProteinEMSHackaton/', label: 'GitHub' }],
+  },
+  {
+    slug: 'spotify-popularity',
+    title: 'Spotify Popularity Predictor',
+    subtitle: 'Predicting a track\'s popularity from its audio',
+    year: 2025,
+    category: 'AI & ML',
+    summary:
+      'A neural network that predicts a track\'s popularity bucket (Top-3 accuracy 0.87), with a desktop app that analyses an uploaded MP3.',
+    tags: ['Python', 'Keras', 'librosa', 'scikit-learn'],
     image: '/images/projects/SpotifyPopularityPredictor.png',
-    imageCaption: 'Screenshot of the GUI app predicting the popularity class of a track based on an uploaded MP3 and selected genre.',
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/SpotifyDataAnalysis',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      }
-    ]
+    details: `
+      <p>Formulated as 10-class classification over popularity buckets rather than regression, emphasizing general
+      popularity trends over exact scores.</p>
+      <ul>
+        <li>Dense network [256, 128, 64] with dropout, class weighting and early stopping.</li>
+        <li>Compared against KNN, decision tree and naive baselines.</li>
+        <li><strong>Top-1 accuracy 0.50, Top-3 accuracy 0.87.</strong></li>
+        <li>GUI app: upload an MP3, pick a genre, get a predicted popularity range.</li>
+      </ul>
+      <p>Built with Shaked Hartal and Shai Abu for the course <em>A Needle in a Data Haystack</em> at The Hebrew University.</p>
+    `,
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/SpotifyDataAnalysis', label: 'GitHub' }],
   },
   {
-    title: "Telegram Multilingual Translation Bot",
-    description: `
-      This project is a fully automated Telegram bot that enables seamless multilingual communication in any group
-      chat.<br><br>
-
-      <strong>Key Features:</strong><br>
-      – Automatically translates every group message into each user's preferred language.<br>
-      – Language preferences collected via free text ("English", "עברית", etc.)<br>
-      – Supports multiple languages per group with easy dynamic updates.<br>
-      – Stores preferences in a lightweight local SQLite database.<br>
-      – Translates via Google Translate using deep-translator.<br>
-      – Fully asynchronous Python bot using <code>python-telegram-bot</code> and optimized for cloud deployments (AWS EC2).<br><br>
-
-      <strong>How It Works:</strong><br>
-      – Each group member sends their preferred language as a simple text message.<br>
-      – The bot responds with confirmation and stores the choice.<br>
-      – Every future message gets automatically translated and grouped in one clear reply.<br><br>
+    slug: 'telegram-translator',
+    title: 'Telegram Translation Bot',
+    subtitle: 'Live multilingual group chat',
+    year: 2025,
+    category: 'Tools & Games',
+    summary:
+      'Translates every message in a Telegram group into each member\'s preferred language, so everyone can talk in their own language.',
+    tags: ['Python', 'python-telegram-bot', 'SQLite', 'AWS EC2'],
+    details: `
+      <ul>
+        <li>Members set their language with free text ("English", "עברית", …).</li>
+        <li>Every message is translated and grouped into one clear reply.</li>
+        <li>Preferences stored in SQLite; translation via Google Translate (deep-translator).</li>
+        <li>Fully asynchronous and deployed on AWS EC2.</li>
+      </ul>
     `,
-    buttons: [
-      {
-        href: 'https://t.me/+AOUJseXoUqQxNWNk',
-        icon: 'https://cdn-icons-png.flaticon.com/512/2111/2111646.png',
-        text: 'Link to Telegram group'
-      },
-      {
-        href: 'https://github.com/Zvimarmor/TelegramLiveTranslationBot',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      }
-    ]
+    links: [
+      { type: 'github', href: 'https://github.com/Zvimarmor/TelegramLiveTranslationBot', label: 'GitHub' },
+      { type: 'telegram', href: 'https://t.me/+AOUJseXoUqQxNWNk', label: 'Try it on Telegram' },
+    ],
   },
   {
-    title: "NES Classifier – GNN-based Protein Signal Detection",
-    description: `
-      This project was completed as part of a hackathon at The Hebrew University of Jerusalem, during a university
-      course on protein bioinformatics. The project was conducted in a team of four students, and I served as the team
-      coordinator, managing coordination between different parts of the project including data processing, model
-      training, and evaluation.<br><br>
-
-      <strong>Project Overview:</strong><br>
-      The NES Classifier is a deep learning pipeline designed to detect Nuclear Export Signals (NES) in proteins using
-      their 3D structures. The pipeline is based on a Graph Neural Network (GNN) architecture and provides
-      classification results directly from .pdb protein files.<br><br>
-
-      <strong>Key Highlights:</strong><br>
-      – GNN-based classification of NES signals using 3D spatial data.<br>
-      – Automatic graph construction from protein residues with spatial filtering.<br>
-      – Node features include amino acid encoding and NES region marking.<br>
-      – Multiple models supported (EGNN by default), trained on positive/negative NES datasets.<br>
-      – Full training and inference pipeline with easy user interface.<br><br>
-
-      <strong>Outcome:</strong><br>
-      The project achieved robust classification results with clear separation between NES-positive and NES-negative
-      proteins. ROC curves and boxplots were generated for evaluation.<br><br>
-
-      <strong>Technologies:</strong> PyTorch, PyTorch Geometric, BioPython, scikit-learn, matplotlib
-    `,
-    imageRow: {
-      images: [
-        { src: '/images/projects/roc_curve.png', alt: 'ROC Curve for NES Classifier' },
-        { src: '/images/projects/boxplot.png', alt: 'Boxplot for NES Classifier' }
-      ],
-      caption: 'Left: ROC Curve demonstrates classification performance.<br>Right: Boxplot shows the distribution of confidence scores between NES-positive and NES-negative samples.'
-    },
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/ProteinEMSHackaton/',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      }
-    ]
-  },
-  {
-    title: "Pepse Game – Dynamic 2D Open World Simulation",
-    description: `
-      A dynamic 2D open world game.<br><br>
-
-      <strong>Highlights:</strong><br>
-      – Procedurally generated terrain using Perlin noise.<br>
-      – Day-night cycles with sun movement, halo effects, and smooth transitions.<br>
-      – Avatar with energy mechanics: depletion while moving, regeneration via collectible fruits.<br>
-      – Animated weather with floating clouds and rain triggered on avatar jumps.<br>
-      – Interactive flora: trees with swaying leaves and regenerating fruits.<br><br>
-
-      <strong>Features:</strong><br>
-      – Component-based design for flexible object composition.<br>
-      – Observer pattern for event-driven rain mechanics.<br><br>
-      – Intuitive avatar controls (arrow keys), environmental interaction, and real-time feedback through energy bars
-      and animations.<br>
-      – Fully configurable cycle durations, world scale, and energy parameters via constants.
-    `,
+    slug: 'pepse',
+    title: 'Pepse',
+    subtitle: 'Procedural 2D open-world simulation',
+    year: 2025,
+    category: 'Tools & Games',
+    summary:
+      'An infinite 2D world with Perlin-noise terrain, a day-night cycle, weather, fruit-bearing trees and an avatar with an energy system.',
+    tags: ['Java', 'Perlin Noise', 'Design Patterns'],
     image: '/images/projects/pepse_screenshot.png',
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/PreciseEnvironmentalSimulator',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      }
-    ]
+    details: `
+      <ul>
+        <li>Procedurally generated terrain using Perlin noise.</li>
+        <li>Day-night cycle with sun movement, halo effects and smooth transitions.</li>
+        <li>Avatar energy mechanics: depletes while moving, regenerates from collectible fruit.</li>
+        <li>Clouds and rain triggered by jumps (observer pattern); swaying, regenerating trees.</li>
+        <li>Component-based design and fully configurable constants.</li>
+      </ul>
+    `,
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/PreciseEnvironmentalSimulator', label: 'GitHub' }],
   },
   {
-    title: "Categorizing Cognitive Simulator – Prototype vs. Example-Based Image Categorization",
-    description: `
-      This project investigates two key cognitive theories of image categorization: prototype-based and example-based
-      classification strategies. Using a subset of the MNIST dataset (digits 0 and 1), the project compares both
-      methods by varying the training data size and analyzing classification accuracy.<br><br>
-
-      <strong>Key Features:</strong><br>
-      – Prototype vs. Example-based classification for cognitive modeling.<br>
-      – Scalable evaluation with adjustable training percentages (1% to 100%).<br>
-      – Extended experiments on all digits (0-9) using additional scripts.<br>
-      – Visualizations showing accuracy tradeoffs and categorization efficiency.<br><br>
-
-      <strong>Methods & Tools:</strong><br>
-      – NumPy for data handling, Matplotlib for visualizations.<br>
-      – IDX file reading and low-level data processing from MNIST dataset.<br>
-      – Modular Python structure for experiments with minimal external dependencies.<br><br>
-    `,
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/Categorizing_Cognitive_simulator',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      },
-      {
-        href: 'https://www.linkedin.com/posts/zvimarmor_%D7%9E%D7%94-%D7%94%D7%94%D7%92%D7%93%D7%A8%D7%94-%D7%A9%D7%9C-%D7%A1%D7%9C%D7%98-%D7%90%D7%95-%D7%94%D7%9C%D7%9B%D7%AA-%D7%91%D7%A8%D7%97%D7%95%D7%91-%D7%95%D7%A8%D7%90%D7%99%D7%AA-%D7%A7%D7%A2%D7%A8%D7%94-activity-7211969384574009344-mU1G?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEHAWB0Bh36O5GGHsz-6Ot2Tuatwqe_WzgQ',
-        icon: 'https://cdn-icons-png.flaticon.com/512/3536/3536505.png',
-        text: 'View LinkedIn Post'
-      }
-    ]
-  },
-  {
-    title: "Bricker Game – Java Breakout Clone with Advanced Collision Mechanics",
-    description: `
-      A Java-based Breakout-style game.<br><br>
-
-      <strong>Features:</strong><br>
-      – Multiple collision strategies: extra balls, paddle duplication, turbo mode, and life restoration.<br>
-      – Lives panel with animated heart indicators.<br>
-      – Adjustable grid size via command-line arguments.<br>
-      – Constants-based configuration for easy game balancing.<br><br>
-
-      <strong>Tech Stack:</strong> Java 17, Danogl game framework.<br><br>
-
-      <strong>Note:</strong> This game runs as a standalone Java application and is not directly playable in-browser.
-    `,
+    slug: 'bricker',
+    title: 'Bricker',
+    subtitle: 'Breakout with power-up collision strategies',
+    year: 2025,
+    category: 'Tools & Games',
+    summary:
+      'A Java Breakout game with pluggable collision strategies: extra balls, paddle duplication, turbo mode and life restoration.',
+    tags: ['Java 17', 'Strategy Pattern'],
     image: '/images/projects/bricker_screenshot.png',
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/BrickerGame',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      }
-    ]
+    details: `
+      <ul>
+        <li>Multiple collision strategies: extra balls, paddle duplication, turbo mode, life restoration.</li>
+        <li>Animated lives panel; grid size configurable from the command line.</li>
+        <li>Constants-based configuration for easy balancing.</li>
+      </ul>
+    `,
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/BrickerGame', label: 'GitHub' }],
   },
   {
-    title: "Personal Website – Portfolio Site",
-    description: `
-      This website was developed as a personal portfolio to showcase projects and technical capabilities. Originally
-      built with raw HTML/CSS, it was later migrated to a <strong>React + Vite</strong> stack with component-based
-      architecture and deployed via Netlify.<br><br>
-
-      <strong>Project Scope:</strong><br>
-      – Full website design and implementation, from static HTML to a modern React SPA.<br>
-      – Custom earthy color palette derived from personal photography.<br>
-      – Photo collage landing page, responsive navigation with mobile hamburger menu, and blog system.<br><br>
-
-      <strong>Technical Highlights:</strong><br>
-      – Hands-on experience with <strong>DNS configuration</strong> and <strong>domain registration</strong>.<br>
-      – Setup of a custom domain with live hosting, including <strong>Google Search Console</strong> integration.<br>
-      – Linking the site to external platforms (GitHub repositories, LinkedIn posts, email contact forms).<br>
-      – Continuous deployment via Netlify from the React/Vite build.<br><br>
+    slug: 'llm-meditation',
+    title: 'LLM Meditation',
+    subtitle: 'Simulated meditation sessions with an LLM',
+    year: 2025,
+    category: 'AI & ML',
+    summary:
+      'An experiment in having Gemini "sit" through a guided meditation session and logging what it reports, step by step.',
+    tags: ['Python', 'Gemini API'],
+    details: `
+      <p>A small experiment at the intersection of contemplative practice and language models: the script runs a
+      simulated meditation session with Gemini and saves each session as a timestamped Markdown log for later reading.</p>
     `,
-    buttons: [
-      {
-        href: 'https://github.com/Zvimarmor/personal-website',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
-      }
-    ]
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/LLM_Meditation', label: 'GitHub' }],
+  },
+
+  // ───────────────────────────── 2024 ─────────────────────────────
+  {
+    slug: 'gene-interaction-finder',
+    title: 'Gene Interaction Finder',
+    subtitle: 'tRF & miRNA target retrieval for a lab',
+    year: 2024,
+    category: 'Research',
+    summary:
+      'Automates looking up gene targets of tRFs and miRNAs in the tRFTar and mirDIP databases, including targets shared by both, and exports the results to CSV.',
+    tags: ['Python', 'Web Scraping', 'Bioinformatics'],
+    details: `
+      <p>Written for a research lab to replace hours of manual database lookups.</p>
+      <ul>
+        <li><strong>tRF analysis</strong> via the tRFTar database.</li>
+        <li><strong>miRNA analysis</strong> via mirDIP, with configurable score thresholds.</li>
+        <li><strong>Combined analysis</strong> to find genes targeted by both tRFs and miRNAs.</li>
+        <li>CSV input and CSV export for downstream analysis.</li>
+      </ul>
+    `,
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/scraping_for_the_lab', label: 'GitHub' }],
   },
   {
-    title: "Sfirat HaOmer WhatsApp Reminder – Automated Daily Notification",
-    description: `
-      A lightweight Python program that sends automated WhatsApp reminders for the daily count of Sfirat HaOmer,
-      including the corresponding Sefira.<br><br>
-
-      <strong>Project Highlights:</strong><br>
-      – Calculates the current day of the Sefira count based on the Jewish calendar.<br>
-      – Determines and formats the relevant Sefira for each day.<br>
-      – Uses <strong>pywhatkit</strong> library to send scheduled WhatsApp messages directly to the user.<br>
-      – Minimal setup: no servers, no cron jobs – runs locally with WhatsApp Web.<br><br>
-
-      <strong>Technical Notes:</strong><br>
-      – Python program with zero backend dependencies.<br>
-      – Sends messages via WhatsApp Web browser session, using <strong>pywhatkit</strong>.<br>
-      – Simple command-line usage with real-time feedback.<br><br>
-
-      <strong>Note:</strong> This script is intended for personal use and requires a logged-in WhatsApp Web session.
+    slug: 'cognitive-categorization',
+    title: 'Cognitive Categorization Simulator',
+    subtitle: 'Prototype vs. exemplar theories of categorization',
+    year: 2024,
+    category: 'Research',
+    summary:
+      'Compares two cognitive theories of how we categorize images, prototype-based and exemplar-based, on MNIST as training data grows from 1% to 100%.',
+    tags: ['Python', 'NumPy', 'Cognitive Science'],
+    details: `
+      <ul>
+        <li>Prototype vs. exemplar classification as models of human categorization.</li>
+        <li>Adjustable training percentages (1%–100%) to study data efficiency.</li>
+        <li>Extended experiments on all ten digits; low-level IDX parsing of MNIST.</li>
+      </ul>
     `,
-    image: '/images/projects/sfirat_haomer_screenshot.png',
-    imageCaption: 'Screenshot: Example of a WhatsApp message automatically generated and sent by the program.',
-    buttons: [
+    links: [
+      { type: 'github', href: 'https://github.com/Zvimarmor/Categorizing_Cognitive_simulator', label: 'GitHub' },
       {
-        href: 'https://github.com/Zvimarmor/sfirat_haomer',
-        icon: 'https://cdn-icons-png.flaticon.com/512/25/25231.png',
-        text: 'View on GitHub'
+        type: 'linkedin',
+        href: 'https://www.linkedin.com/posts/zvimarmor_%D7%9E%D7%94-%D7%94%D7%94%D7%92%D7%93%D7%A8%D7%94-%D7%A9%D7%9C-%D7%A1%D7%9C%D7%98-%D7%90%D7%95-%D7%94%D7%9C%D7%9B%D7%AA-%D7%91%D7%A8%D7%97%D7%95%D7%91-%D7%95%D7%A8%D7%90%D7%99%D7%AA-%D7%A7%D7%A2%D7%A8%D7%94-activity-7211969384574009344-mU1G',
+        label: 'LinkedIn post',
       },
+    ],
+  },
+  {
+    slug: 'sfirat-haomer',
+    title: 'Sfirat HaOmer Reminder',
+    subtitle: 'Automated daily WhatsApp reminder',
+    year: 2024,
+    category: 'Tools & Games',
+    summary:
+      'Calculates today\'s Omer count and its Sefira from the Jewish calendar and sends it as a WhatsApp message.',
+    tags: ['Python', 'pywhatkit'],
+    image: '/images/projects/sfirat_haomer_screenshot.png',
+    details: `
+      <ul>
+        <li>Computes the current day of the count from the Jewish calendar and the matching Sefira.</li>
+        <li>Sends scheduled WhatsApp messages through a WhatsApp Web session with <strong>pywhatkit</strong>.</li>
+        <li>No servers, no cron jobs: runs locally.</li>
+      </ul>
+    `,
+    links: [
+      { type: 'github', href: 'https://github.com/Zvimarmor/sfirat_haomer', label: 'GitHub' },
       {
-        href: 'https://www.linkedin.com/posts/zvimarmor_%D7%94%D7%99%D7%99-%D7%9C%D7%99%D7%A0%D7%A7%D7%93%D7%90%D7%99%D7%9F-%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98-%D7%A7%D7%98%D7%A0%D7%A6%D7%99%D7%A7-%D7%A9%D7%A2%D7%A9%D7%99%D7%AA%D7%99-%D7%9C%D7%98%D7%95%D7%91%D7%AA%D7%99-activity-7191068185893179393-NvVC?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEHAWB0Bh36O5GGHsz-6Ot2Tuatwqe_WzgQ',
-        icon: 'https://cdn-icons-png.flaticon.com/512/3536/3536505.png',
-        text: 'View LinkedIn Post'
-      }
-    ]
-  }
-];
+        type: 'linkedin',
+        href: 'https://www.linkedin.com/posts/zvimarmor_%D7%94%D7%99%D7%99-%D7%9C%D7%99%D7%A0%D7%A7%D7%93%D7%90%D7%99%D7%9F-%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98-%D7%A7%D7%98%D7%A0%D7%A6%D7%99%D7%A7-%D7%A9%D7%A2%D7%A9%D7%99%D7%AA%D7%99-%D7%9C%D7%98%D7%95%D7%91%D7%AA%D7%99-activity-7191068185893179393-NvVC',
+        label: 'LinkedIn post',
+      },
+    ],
+  },
+  {
+    slug: 'kikar-paris',
+    title: 'Kikar Paris Traffic Simulator',
+    subtitle: 'Shortest paths through Jerusalem\'s hardest junction',
+    year: 2024,
+    category: 'Tools & Games',
+    summary:
+      'Models Paris Square in Jerusalem as a graph of crosswalks with live traffic-light cycles and uses Dijkstra to find a pedestrian\'s fastest way across.',
+    tags: ['Python', 'Graphs', 'Dijkstra'],
+    details: `
+      <p>Born from living next to Paris Square, one of the most complex junctions for pedestrians in Jerusalem.</p>
+      <ul>
+        <li>Each vertex is an island and each edge a crosswalk carrying its own red/green cycle and timing.</li>
+        <li>Dijkstra's algorithm finds the fastest route given the current state of every light.</li>
+        <li>The simulation advances time and recalculates routes as lights change.</li>
+      </ul>
+    `,
+    links: [{ type: 'github', href: 'https://github.com/Zvimarmor/kikar-paris', label: 'GitHub' }],
+  },
+]

@@ -1,33 +1,25 @@
 import './Gallery.css'
 
-const Gallery = () => {
-  const images = [
-    { src: '/images/intro/photo1.JPG', alt: '' },
-    { src: '/images/intro/photo5.JPG', alt: '' },
-    { src: '/images/intro/photo3.JPG', alt: '' },
-    { src: '/images/intro/photo2.JPG', alt: '' },
-    { src: '/images/intro/photo.JPG', alt: '' },
-    { src: '/images/intro/photo6.png', alt: '' },
-    { src: '/images/intro/photo4.png', alt: '' },
-    { src: '/images/intro/photo7.jpg', alt: '' },
-    { src: '/images/intro/photo8.JPG', alt: '' },
-  ]
+const images = [
+  { src: '/images/gallery/photo1.jpg', alt: 'Green hillside under a rainbow' },
+  { src: '/images/gallery/photo5.jpg', alt: 'A night out with friends' },
+  { src: '/images/gallery/photo3.jpg', alt: 'Snowy selfie in gear' },
+  { src: '/images/gallery/photo2.jpg', alt: 'Working on laptops with a friend' },
+  { src: '/images/gallery/photo.jpg', alt: 'Morning in a pine forest' },
+  { src: '/images/gallery/photo6.jpg', alt: 'At a mountain lookout with snowy peaks behind' },
+  { src: '/images/gallery/photo4.jpg', alt: 'Selfie with a friend' },
+  { src: '/images/gallery/photo7.jpg', alt: 'Sunset on the beach' },
+  { src: '/images/gallery/photo8.jpg', alt: 'Looking out over the landscape' },
+]
 
-  return (
-    <section className="collage-section">
-      <div className="collage-grid">
-        {images.map((image, index) => (
-          <div key={index} className={`collage-cell cell-${index + 1}`}>
-            <img 
-              src={image.src} 
-              alt={image.alt}
-              loading={index < 4 ? 'eager' : 'lazy'}
-            />
-          </div>
-        ))}
+const Gallery = () => (
+  <div className="collage-grid">
+    {images.map((image, index) => (
+      <div key={image.src} className={`collage-cell cell-${index + 1}`}>
+        <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
       </div>
-    </section>
-  )
-}
+    ))}
+  </div>
+)
 
 export default Gallery

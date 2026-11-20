@@ -7,6 +7,7 @@ import SongOfMyself from './pages/posts/SongOfMyself'
 import Zman from './pages/posts/Zman'
 import BerkeleyNagarjuna from './pages/posts/BerkeleyNagarjuna'
 import EviatarShulmanTask1 from './pages/posts/EviatarShulmanTask1'
+import NotFound from './pages/NotFound'
 import './styles/globals.css'
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
         <Route path="/posts/zman" element={<Zman />} />
         <Route path="/posts/berkeley-nagarjuna" element={<BerkeleyNagarjuna />} />
         <Route path="/posts/eviatar-shulman-task1" element={<EviatarShulmanTask1 />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   )

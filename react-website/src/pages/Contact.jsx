@@ -1,67 +1,108 @@
 import { useState } from 'react'
 import Layout from '../components/Layout'
+import Icon from '../components/Icon'
 import './Contact.css'
 
-const Contact = () => {
-  const [showSuccess, setShowSuccess] = useState(false)
+const EMAIL = 'zvimarmor@gmail.com'
 
-  const handleSubmit = (e) => {
+const channels = [
+  { href: `mailto:${EMAIL}`, icon: 'mail', label: 'Email', value: EMAIL },
+  { href: 'https://www.linkedin.com/in/zvimarmor', icon: 'linkedin', label: 'LinkedIn', value: 'in/zvimarmor' },
+  { href: 'https://github.com/zvimarmor', icon: 'github', label: 'GitHub', value: '@zvimarmor' },
+  { href: 'https://www.facebook.com/zvimarmor', icon: 'facebook', label: 'Facebook', value: 'zvimarmor' },
+]
+
+const Contact = () => {
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    const form = e.target
-    
-    // Submit form data
-    fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form)
-    }).then(() => {
-      setShowSuccess(true)
+    const form = e.currentTarget
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      setStatus('sent')
       form.reset()
-      // Hide success message after 5 seconds
-      setTimeout(() => setShowSuccess(false), 5000)
-    }).catch((error) => {
-      console.error('Error:', error)
-    })
+    } catch (err) {
+      console.error('Contact form error:', err)
+      setStatus('error')
+    }
   }
 
   return (
-    <Layout>
-      <main className="contact-container">
-        <h2>Let's Connect</h2>
-        <p>I'm always happy to talk about AI, trading, neuroscience, or just life in general. You can contact me directly at 
-          <a href="mailto:zvimarmor@gmail.com" className="email-link"> zvimarmor@gmail.com</a>.
-        </p>
+    <Layout footerCta={false}>
+      <div className="container">
+        <header className="page-header">
+          <p className="eyebrow">Contact</p>
+          <h1 className="page-title">Let&rsquo;s talk</h1>
+          <p className="page-lede">
+            I&rsquo;m always happy to talk about AI, neuroscience, philosophy, or a project you&rsquo;re building. The
+            fastest way to reach me is email.
+          </p>
+        </header>
 
-        <p>Or connect with me on:</p>
+        <div className="contact-grid">
+          <ul className="channel-list">
+            {channels.map((c) => (
+              <li key={c.label}>
+                <a
+                  href={c.href}
+                  className="channel"
+                  {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  <span className="channel-icon">
+                    <Icon name={c.icon} size={18} />
+                  </span>
+                  <span className="channel-text">
+                    <span className="channel-label">{c.label}</span>
+                    <span className="channel-value">{c.value}</span>
+                  </span>
+                  <Icon name="arrowUpRight" size={16} className="channel-arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
 
-        <div className="social-buttons">
-          <a href="https://github.com/zvimarmor" target="_blank" rel="noopener noreferrer" className="social-button">
-            <img src="/images/icons/github-icon.png" alt="GitHub icon" /> GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/zvimarmor" target="_blank" rel="noopener noreferrer" className="social-button">
-            <img src="/images/icons/linkedin-icon.png" alt="LinkedIn icon" /> LinkedIn
-          </a>
-          <a href="https://www.facebook.com/zvimarmor" target="_blank" rel="noopener noreferrer" className="social-button">
-            <img src="/images/icons/facebook-icon.png" alt="Facebook icon" /> Facebook
-          </a>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <h2 className="contact-form-title">Or leave a message</h2>
+            <input type="hidden" name="_subject" value="New message from zvimarmor.com" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+            <label className="field">
+              <span>Name</span>
+              <input type="text" name="name" autoComplete="name" required />
+            </label>
+            <label className="field">
+              <span>Email</span>
+              <input type="email" name="email" autoComplete="email" required />
+            </label>
+            <label className="field">
+              <span>Message</span>
+              <textarea name="message" rows="5" required />
+            </label>
+
+            <button type="submit" className="btn btn--primary contact-submit" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send message'}
+              {status !== 'sending' && <Icon name="arrowRight" size={16} />}
+            </button>
+
+            <p className="form-status" role="status" aria-live="polite">
+              {status === 'sent' && <span className="ok">Message sent. I&rsquo;ll get back to you soon.</span>}
+              {status === 'error' && (
+                <span className="err">
+                  Something went wrong. Please email me directly at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                </span>
+              )}
+            </p>
+          </form>
         </div>
-
-        <p>If you prefer, just leave me a quick message here:</p>
-
-        {showSuccess && (
-          <div className="success-message">
-            ✅ Message sent! I'll get back to you soon.
-          </div>
-        )}
-
-        <form action="https://formsubmit.co/zvimarmor@gmail.com" method="POST" onSubmit={handleSubmit} className="contact-form">
-          <input type="hidden" name="_next" value="https://zvimarmor.github.io/personal-website/contact.html" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="text" name="name" placeholder="Your Name" required />
-          <input type="email" name="email" placeholder="Your Email" required />
-          <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
-          <button type="submit">Send Message</button>
-        </form>
-      </main>
+      </div>
     </Layout>
   )
 }

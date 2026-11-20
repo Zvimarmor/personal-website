@@ -1,134 +1,90 @@
 /* =====================================
-   BLOG POST STYLES
+   SINGLE POST
 ===================================== */
-.blog-container {
-  max-width: 800px;
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-2xl);
+  color: var(--ink-2);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.back-link:hover {
+  color: var(--ink);
+}
+
+.back-link svg {
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.back-link:hover svg {
+  transform: translateX(-4px);
+}
+
+.article {
+  max-width: 680px;
   margin: 0 auto;
-  padding: var(--space-3xl) var(--space-lg);
-  text-align: left;
-  min-height: 80vh;
+  padding: var(--space-2xl) 0 0;
 }
 
-/* ── Single Blog Post Article ── */
-.blog-post {
-  background: var(--sage-wash);
-  color: var(--text-primary);
-  padding: var(--space-2xl);
+.article-header {
+  padding-bottom: var(--space-xl);
   margin-bottom: var(--space-xl);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  border-bottom: 1px solid var(--line);
+}
+
+.article-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin-top: var(--space-md);
+}
+
+.article-author {
+  margin-top: var(--space-sm);
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+.article-body {
+  font-size: 1.14rem;
   line-height: 1.85;
-  font-family: var(--font-sans);
-  position: relative;
-  transition: box-shadow var(--duration-normal) var(--ease-out);
-  border: 1px solid rgba(164, 172, 134, 0.2);
+  color: var(--ink);
 }
 
-.blog-post:hover {
-  box-shadow: var(--shadow-lg);
+.article-body em {
+  color: var(--ink-2);
 }
 
-.blog-post[dir="rtl"] {
-  direction: rtl;
+/* Hebrew posts: right-to-left with a Hebrew-friendly serif */
+.article--rtl {
   text-align: right;
 }
 
-.blog-post[dir="ltr"] {
-  direction: ltr;
-  text-align: left;
+.article--rtl .article-title,
+.article--rtl .article-body {
+  font-family: var(--font-hebrew);
 }
 
-.blog-post h3 {
-  margin-top: 0;
-  font-size: var(--font-size-2xl);
-  margin-bottom: var(--space-md);
-  color: var(--bistre);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  padding-bottom: var(--space-md);
-  border-bottom: 2px solid var(--chamois);
+.article--rtl .article-title {
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
 }
 
-.blog-date {
-  font-size: var(--font-size-sm);
-  color: var(--coffee);
-  margin-bottom: var(--space-xl);
-  font-weight: 600;
-  padding: 6px 14px;
-  background: var(--cream);
-  border-radius: var(--radius-full);
-  display: inline-block;
+.article--rtl .article-body {
+  font-size: 1.2rem;
 }
 
-.blog-post p {
-  font-size: var(--font-size-md);
-  line-height: 1.85;
-  margin-bottom: var(--space-lg);
-  color: var(--text-primary);
-}
-
-.blog-post em {
-  font-style: italic;
-  color: var(--reseda);
-}
-
-/* ── Reading indicator bar ── */
-.blog-post::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
-  background: linear-gradient(to bottom, var(--chamois), var(--coffee));
-  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
-}
-
-.blog-post[dir="rtl"]::before {
-  left: auto;
-  right: 0;
-  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-}
-
-/* ── Back to blog button ── */
-.back-to-blog {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: 8px 18px;
-  margin-bottom: var(--space-xl);
-  background: var(--ebony);
-  color: var(--sage-wash);
-  text-decoration: none;
-  border-radius: var(--radius-full);
-  font-weight: 600;
-  font-size: var(--font-size-sm);
-  transition: all var(--duration-normal) var(--ease-out);
-  box-shadow: var(--shadow-sm);
-}
-
-.back-to-blog:hover {
-  background: var(--chamois);
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(160, 120, 86, 0.3);
-}
-
-/* ── Responsive ── */
-@media (max-width: 768px) {
-  .blog-container {
-    padding: var(--space-xl) var(--space-md);
+@media (max-width: 640px) {
+  .article-body {
+    font-size: 1.05rem;
   }
-  
-  .blog-post {
-    padding: var(--space-lg);
-  }
-  
-  .blog-post h3 {
-    font-size: var(--font-size-xl);
-  }
-  
-  .blog-post p {
-    font-size: var(--font-size-base);
+  .article--rtl .article-body {
+    font-size: 1.12rem;
   }
 }

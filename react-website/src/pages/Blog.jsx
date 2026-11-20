@@ -1,48 +1,67 @@
 import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
+import Icon from '../components/Icon'
 import './Blog.css'
 
-const Blog = () => {
-  const blogPosts = [
-    {
-      title: "Thoughts on Time",
-      date: "Dec 2024",
-      link: "/posts/zman"
-    },
-    {
-      title: "Song of Myself",
-      date: "Dec 2024", 
-      link: "/posts/song-of-myself"
-    },
-    {
-      title: "Berkeley & Nagarjuna",
-      date: "Nov 2024",
-      link: "/posts/berkeley-nagarjuna"
-    },
-    {
-      title: "Eviatar Shulman Task1",
-      date: "Nov 2024",
-      link: "/posts/eviatar-shulman-task1"
-    }
-  ];
+const blogPosts = [
+  {
+    title: 'Song of Myself',
+    date: 'Jul 2025',
+    excerpt: 'The opening of Walt Whitman\'s poem.',
+    lang: 'en',
+    link: '/posts/song-of-myself',
+  },
+  {
+    title: 'Thoughts on Time',
+    date: 'Jul 2025',
+    excerpt: 'Nearly 27: on age, Nagarjuna, and the names we give to time.',
+    lang: 'he',
+    link: '/posts/zman',
+  },
+  {
+    title: 'Berkeley & Nagarjuna',
+    date: 'Jun 2025',
+    excerpt: 'On rationality, experience and truth.',
+    lang: 'he',
+    link: '/posts/berkeley-nagarjuna',
+  },
+  {
+    title: 'Eviatar Shulman, Exercise 1',
+    date: 'Apr 2025',
+    excerpt: 'A drive to a desert festival, and the self watching from inside.',
+    lang: 'he',
+    link: '/posts/eviatar-shulman-task1',
+  },
+]
 
-  return (
-    <Layout>
-      <div className="blog-container">
-        <h2>Blog</h2>
-        <ul className="blog-list">
-          {blogPosts.map((post, index) => (
-            <li key={index}>
-              <Link to={post.link}>
-                {post.title}
-              </Link>
-              <span className="blog-date">{post.date}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Layout>
-  )
-}
+const Blog = () => (
+  <Layout>
+    <div className="container container--narrow">
+      <header className="page-header">
+        <p className="eyebrow">Writing · {blogPosts.length} posts</p>
+        <h1 className="page-title">Notes &amp; essays</h1>
+        <p className="page-lede">Philosophy, poetry and the occasional thought on time, in English and Hebrew.</p>
+      </header>
+
+      <ul className="post-list">
+        {blogPosts.map((post) => (
+          <li key={post.link}>
+            <Link to={post.link} className="post-row">
+              <span className="post-date">{post.date}</span>
+              <span className="post-main">
+                <span className="post-title">
+                  {post.title}
+                  {post.lang === 'he' && <span className="post-lang">עברית</span>}
+                </span>
+                <span className="post-excerpt">{post.excerpt}</span>
+              </span>
+              <Icon name="arrowRight" size={18} className="post-arrow" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Layout>
+)
 
 export default Blog

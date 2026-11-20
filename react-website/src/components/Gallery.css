@@ -1,36 +1,17 @@
 /* =====================================
-   FULL-SCREEN PHOTO COLLAGE
-   Fits all 9 images into one viewport
-   like a puzzle / mosaic layout
+   PHOTO COLLAGE
+   Desktop (5 × 3):
+     c1 c2 c2 c3 c4
+     c5 c2 c2 c6 c7
+     c8 c8 c9 c6 c7
 ===================================== */
-.collage-section {
-  width: 100%;
-  /* Full viewport minus navbar height */
-  height: calc(100vh - 60px);
-  overflow: hidden;
-  background: var(--ebony);
-}
-
 .collage-grid {
   display: grid;
-  width: 100%;
-  height: 100%;
-  gap: 3px;
-  /*
-    Layout (5 columns × 4 rows):
-    ┌──────┬──────┬──────┬──────┬──────┐
-    │  1   │  2        2 │  3   │  4   │
-    │  1   │  2        2 │  3   │  4   │
-    ├──────┤             ├──────┼──────┤
-    │  5   │  2        2 │  6   │  7   │
-    │  5   │             │  6   │  7   │
-    ├──────┼──────┬──────┼──────┼──────┤
-    │  8        8 │  9   │  6   │  7   │
-    │  8        8 │  9   │      │      │
-    └──────┴──────┴──────┴──────┴──────┘
-  */
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr 1fr;
+  height: min(78vh, 760px);
+  min-height: 460px;
+  gap: 8px;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, 1fr);
   grid-template-areas:
     "c1 c2 c2 c3 c4"
     "c5 c2 c2 c6 c7"
@@ -38,26 +19,25 @@
 }
 
 .collage-cell {
-  overflow: hidden;
   position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
 }
 
 .collage-cell img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  transition: transform 0.6s var(--ease-out),
-              filter 0.6s var(--ease-out);
-  filter: brightness(0.92);
+  transition: transform 1s var(--ease-out), filter 0.6s ease;
+  filter: saturate(0.92);
 }
 
 .collage-cell:hover img {
   transform: scale(1.05);
-  filter: brightness(1);
+  filter: saturate(1.05);
 }
 
-/* Grid area assignments */
 .cell-1 { grid-area: c1; }
 .cell-2 { grid-area: c2; }
 .cell-3 { grid-area: c3; }
@@ -68,55 +48,39 @@
 .cell-8 { grid-area: c8; }
 .cell-9 { grid-area: c9; }
 
-/* ── Mobile: simplified collage ── */
-@media (max-width: 768px) {
-  .collage-section {
-    height: calc(100vh - 56px);
-  }
-
+@media (max-width: 860px) {
   .collage-grid {
-    gap: 2px;
-    /*
-      Mobile layout (3 columns × 5 rows):
-      ┌──────┬──────┬──────┐
-      │  2        2 │  1   │
-      │  2        2 │  3   │
-      ├──────┼──────┼──────┤
-      │  4   │  5   │  6   │
-      ├──────┼──────┤  6   │
-      │  8        8 │  7   │
-      ├──────┴──────┤      │
-      │  9          │      │
-      └─────────────┴──────┘
-    */
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr 1fr;
+    height: auto;
+    min-height: 0;
+    gap: 6px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: 26vw;
     grid-template-areas:
       "c2 c2 c1"
       "c2 c2 c3"
       "c4 c5 c6"
-      "c8 c8 c7";
+      "c8 c8 c6"
+      "c9 c7 c7";
   }
-
-  /* Hide photo 9 on small screens to keep it tight */
-  .cell-9 {
-    display: none;
+  .collage-cell {
+    border-radius: var(--radius-sm);
   }
 }
 
-/* Very small screens */
 @media (max-width: 480px) {
   .collage-grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1.2fr 1fr 1fr 0.8fr;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 38vw;
     grid-template-areas:
+      "c2 c2"
       "c2 c2"
       "c1 c3"
       "c4 c5"
-      "c8 c8";
+      "c8 c8"
+      "c6 c7";
   }
-
-  .cell-6, .cell-7, .cell-9 {
+  .cell-9 {
     display: none;
   }
 }

@@ -1,6 +1,15 @@
 import { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import ThemeToggle from './ThemeToggle'
+import Icon from './Icon'
 import './Navbar.css'
+
+const navItems = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/projects', label: 'Projects' },
+  { to: '/blog', label: 'Writing' },
+  { to: '/contact', label: 'Contact' },
+]
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -8,67 +17,65 @@ const Navbar = () => {
   const location = useLocation()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close menu on route change
   useEffect(() => {
     setMenuOpen(false)
-  }, [location])
+  }, [location.pathname])
 
-  const navItems = [
-    { to: '/', label: 'Home' },
-    { to: '/projects', label: 'Projects' },
-    { to: '/blog', label: 'Blog' },
-    { to: '/contact', label: 'Contact' },
-  ]
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
 
   return (
-    <header id="navbar" className={`navbar${scrolled ? ' navbar--scrolled' : ''}`}>
-      <div className="navbar-inner">
-        <Link to="/" className="navbar-brand">Zvi Marmor</Link>
-        
-        <button
-          className={`hamburger${menuOpen ? ' hamburger--active' : ''}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={menuOpen}
-        >
-          <span className="hamburger-line" />
-          <span className="hamburger-line" />
-          <span className="hamburger-line" />
-        </button>
+    <header className={`navbar${scrolled ? ' navbar--scrolled' : ''}${menuOpen ? ' navbar--menu-open' : ''}`}>
+      <div className="navbar-inner container">
+        <Link to="/" className="navbar-brand" aria-label="Zvi Marmor, home">
+          <span className="navbar-mark" aria-hidden="true">Z</span>
+          <span>Zvi Marmor</span>
+        </Link>
 
-        <nav className={`nav${menuOpen ? ' nav--open' : ''}`}>
+        <nav className={`nav${menuOpen ? ' nav--open' : ''}`} aria-label="Main">
           <ul className="nav-links">
-            {navItems.map(({ to, label }) => (
+            {navItems.map(({ to, label, end }) => (
               <li key={to}>
-                <Link
-                  to={to}
-                  className={location.pathname === to ? 'active' : ''}
-                >
+                <NavLink to={to} end={end} className={({ isActive }) => (isActive ? 'active' : '')}>
                   {label}
-                </Link>
+                </NavLink>
               </li>
             ))}
             <li>
-              <a href="/zvimarmor_cv.pdf" target="_blank" rel="noopener">
+              <a href="/zvimarmor_cv.pdf" target="_blank" rel="noopener noreferrer">
                 Resume
-                <svg className="external-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M7 17L17 7M17 7H7M17 7V17"/>
-                </svg>
+                <Icon name="arrowUpRight" size={13} className="external-icon" />
               </a>
             </li>
           </ul>
         </nav>
+
+        <div className="navbar-actions">
+          <ThemeToggle />
+          <button
+            type="button"
+            className={`hamburger${menuOpen ? ' hamburger--active' : ''}`}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+          >
+            <span className="hamburger-line" />
+            <span className="hamburger-line" />
+          </button>
+        </div>
       </div>
 
-      {/* Mobile backdrop overlay */}
-      {menuOpen && (
-        <div className="nav-backdrop" onClick={() => setMenuOpen(false)} />
-      )}
+      {menuOpen && <div className="nav-backdrop" onClick={() => setMenuOpen(false)} />}
     </header>
   )
 }
