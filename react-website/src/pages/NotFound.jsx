@@ -4,10 +4,10 @@ import { HeaderPlants } from '../components/Plants'
 import Icon from '../components/Icon'
 
 const NotFound = () => (
-  <Layout>
+  <Layout noindex>
     <div className="container">
       <header className="page-header">
-          <HeaderPlants />
+        <HeaderPlants />
         <p className="eyebrow">404</p>
         <h1 className="page-title">Lost in the graph.</h1>
         <p className="page-lede">This page doesn&rsquo;t exist, or it moved.</p>

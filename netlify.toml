@@ -20,6 +20,28 @@
   to = "/blog"
   status = 301
 
+# Old static-site URLs that Google still remembers
+[[redirects]]
+  from = "/Blog.html"
+  to = "/blog"
+  status = 301
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/posts/:slug.html"
+  to = "/posts/:slug"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/html_web/*"
+  to = "/"
+  status = 301
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
